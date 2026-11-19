@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="НейроСтудент — подборка нейросетей и промт-советов, которые помогут учиться быстрее: конспекты, задачи, код, переводы и подготовка к экзаменам.">
+  <meta name="theme-color" content="#0a0a16">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
+  <title>НейроСтудент — нейросети, которые учатся за тебя</title>
+
+  <!-- ===== GOOGLE FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ===== FONT AWESOME ===== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- ===== AOS (Animate On Scroll) ===== -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- ===== СОБСТВЕННЫЕ СТИЛИ ===== -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== PRELOADER ===== -->
+  <div class="preloader" id="preloader" role="status" aria-label="Загрузка страницы">
+    <div class="neuron-spinner" aria-hidden="true">
+      <span class="neuron-spinner__core"></span>
+      <span class="neuron-spinner__node neuron-spinner__node--1"></span>
+      <span class="neuron-spinner__node neuron-spinner__node--2"></span>
+      <span class="neuron-spinner__node neuron-spinner__node--3"></span>
+      <span class="neuron-spinner__node neuron-spinner__node--4"></span>
+      <span class="neuron-spinner__orbit"></span>
+    </div>
+    <p class="preloader__text">Запускаем нейросеть<span class="preloader__dots"></span></p>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#hero" aria-label="НейроСтудент — на главную">
+        <span class="logo__icon" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
+        <span class="logo__text">НейроСтудент</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="#features">Возможности</a>
+        <a class="nav__link" href="#tools">Инструменты</a>
+        <a class="nav__link" href="#tips">Советы</a>
+        <a class="nav__link" href="#faq">FAQ</a>
+        <a class="btn btn--gradient nav__cta-mobile" href="#tools">Начать</a>
+      </nav>
+
+      <a class="btn btn--gradient header__cta" href="#tools">Начать <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+      <!-- Живой фон: нейронная сеть на canvas (декоративный) -->
+      <canvas class="hero__canvas" id="neuralCanvas" aria-hidden="true"></canvas>
+      <div class="hero__glow hero__glow--one" data-parallax="0.18" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--two" data-parallax="0.12" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="hero__badge" data-aos="fade-right">
+            <span class="hero__badge-dot" aria-hidden="true"></span>
+            Учись умнее, а не дольше
+          </div>
+
+          <h1 class="hero__title">
+            <span id="typewriter" class="hero__typed"></span><span class="caret" aria-hidden="true"></span>
+            <span class="sr-only">Нейросети, которые учатся за тебя</span>
+          </h1>
+
+          <p class="hero__subtitle" data-aos="fade-up" data-aos-delay="600">
+            От конспектов до сложных задач — ИИ-помощники возьмут рутину на себя.
+            Выбирай инструмент, копируй промт и освободи время для настоящего обучения.
+          </p>
+
+          <div class="hero__actions" data-aos="fade-up" data-aos-delay="750">
+            <a class="btn btn--gradient btn--lg" href="#tools">
+              Изучить инструменты <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="btn btn--outline btn--lg" href="#tips">
+              <i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Смотреть советы
+            </a>
+          </div>
+
+          <ul class="hero__stats" data-aos="fade-up" data-aos-delay="900">
+            <li><strong>8</strong><span>нейросетей в подборке</span></li>
+            <li><strong>24/7</strong><span>доступны всегда</span></li>
+            <li><strong>0 ₽</strong><span>бесплатный старт</span></li>
+          </ul>
+        </div>
+
+        <!-- 3D-карточка-иллюстрация с наклоном при движении мыши -->
+        <div class="hero__visual" data-aos="fade-left" data-aos-delay="300">
+          <div class="tilt-card" id="tiltCard">
+            <div class="tilt-card__glow" aria-hidden="true"></div>
+            <div class="tilt-card__body">
+              <div class="mock-window">
+                <div class="mock-window__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mock-window__content">
+                  <div class="mock-msg mock-msg--user">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                    <p>Объясни тему «Производная» простыми словами</p>
+                  </div>
+                  <div class="mock-msg mock-msg--ai">
+                    <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                    <p>Представь, что едешь на велосипеде. Производная — это скорость в каждый конкретный момент…</p>
+                    <span class="mock-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="mock-progress" aria-hidden="true"><span></span></div>
+                </div>
+              </div>
+              <div class="float-chip float-chip--1"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Быстрее</div>
+              <div class="float-chip float-chip--2"><i class="fa-solid fa-check" aria-hidden="true"></i> Точнее</div>
+              <div class="float-chip float-chip--3"><i class="fa-solid fa-star" aria-hidden="true"></i> Умнее</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#features" aria-label="Прокрутить к возможностям">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ===== FEATURES / ВОЗМОЖНОСТИ ===== -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section__head" data-aos="fade-up">
+          <span class="section__eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> Возможности</span>
+          <h2 class="section__title">Всё, что нужно для учёбы <span class="text-gradient">в одном месте</span></h2>
+          <p class="section__lead">Шесть задач, с которыми нейросети справляются лучше и быстрее, чем кажется.</p>
+        </div>
+
+        <div class="features__grid">
+          <!-- Карточка 1 -->
+          <article class="feature-card" data-aos="fade-up" data-aos-delay="0">
+            <span class="feature-card__icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+            <h3>Написание конспектов</h3>
+            <p>Преврати лекцию или статью в короткий структурированный конспект за секунды.</p>
+            <span class="feature-card__num">01</span>
+          </article>
+          <!-- Карточка 2 -->
+          <article class="feature-card" data-aos="fade-up" data-aos-delay="80">
+            <span class="feature-card__icon" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+            <h3>Решение задач</h3>
+            <p>Пошагово разберёт задачу по математике и объяснит каждый переход.</p>
+            <span class="feature-card__num">02</span>
+          </article>
+          <!-- Карточка 3 -->
+          <article class="feature-card" data-aos="fade-up" data-aos-delay="160">
+            <span class="feature-card__icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span>
+            <h3>Перевод и реферирование</h3>
+            <p>Переведи текст или получи краткое резюме иностранной статьи.</p>
+            <span class="feature-card__num">03</span>
+          </article>
+          <!-- Карточка 4 -->
+          <article class="feature-card" data-aos="fade-up" data-aos-delay="240">
+            <span class="feature-card__icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+            <h3>Генерация кода</h3>
+            <p>Напишет функцию, найдёт ошибку и объяснит незнакомый фрагмент кода.</p>
+            <span class="feature-card__num">04</span>
+          </article>
+          <!-- Карточка 5 -->
+          <article class="feature-card" data-aos="fade-up" data-aos-delay="320">
+            <span class="feature-card__icon" aria-hidden="true"><i class="fa-solid fa-spell-check"></i></span>
+            <h3>Проверка орфографии</h3>
+            <p>Вычитка текста, пунктуации и стиля перед сдачей работы.</p>
+            <span class="feature-card__num">05</span>
+          </article>
+          <!-- Карточка 6 -->
+          <article class="feature-card" data-aos="fade-up" data-aos-delay="400">
+            <span class="feature-card__icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+            <h3>Подготовка к экзаменам</h3>
+            <p>Составит план повторения, билеты и тренажёр с вопросами по теме.</p>
+            <span class="feature-card__num">06</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOOLS / ТОП НЕЙРОСЕТЕЙ ===== -->
+    <section class="section tools" id="tools">
+      <div class="container">
+        <div class="section__head" data-aos="fade-up">
+          <span class="section__eyebrow"><i class="fa-solid fa-ranking-star" aria-hidden="true"></i> Инструменты</span>
+          <h2 class="section__title">Топ нейросетей <span class="text-gradient">для студентов</span></h2>
+          <p class="section__lead">Коротко о каждом помощнике — чтобы выбрать подходящий под задачу.</p>
+        </div>
+
+        <!-- Фильтр по тегам -->
+        <div class="filter" role="group" aria-label="Фильтр нейросетей по категориям" data-aos="fade-up">
+          <button class="filter__btn is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button class="filter__btn" type="button" data-filter="текст" aria-pressed="false">Тексты</button>
+          <button class="filter__btn" type="button" data-filter="код" aria-pressed="false">Код</button>
+          <button class="filter__btn" type="button" data-filter="изображения" aria-pressed="false">Изображения</button>
+          <button class="filter__btn" type="button" data-filter="учёба" aria-pressed="false">Учёба</button>
+        </div>
+
+        <div class="tools__grid" id="toolsGrid">
+          <!-- ChatGPT -->
+          <article class="tool-card" data-category="текст код учёба" data-aos="fade-up" data-aos-delay="0" tabindex="0">
+            <div class="tool-card__inner">
+              <div class="tool-card__face tool-card__face--front">
+                <span class="tool-card__logo" style="--tool:#10a37f" aria-hidden="true"><i class="fa-brands fa-openai"></i></span>
+                <h3>ChatGPT</h3>
+                <p>Универсальный помощник для текстов, объяснений и генерации кода.</p>
+                <div class="tool-card__tags"><span>бесплатно</span><span>для текстов</span><span>для кода</span></div>
+                <span class="tool-card__hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Наведи для деталей</span>
+              </div>
+              <div class="tool-card__face tool-card__face--back">
+                <h3>ChatGPT</h3>
+                <p>Лучший старт для любых задач: от конспекта до отладки программы. Есть бесплатная версия.</p>
+                <a class="tool-card__link" href="https://chat.openai.com/" target="_blank" rel="noopener noreferrer">Открыть <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Claude -->
+          <article class="tool-card" data-category="текст код" data-aos="fade-up" data-aos-delay="60" tabindex="0">
+            <div class="tool-card__inner">
+              <div class="tool-card__face tool-card__face--front">
+                <span class="tool-card__logo" style="--tool:#d97757" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span>
+                <h3>Claude</h3>
+                <p>Внимателен к длинным контекстам — идеален для разбора статей и документов.</p>
+                <div class="tool-card__tags"><span>бесплатно</span><span>для текстов</span></div>
+                <span class="tool-card__hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Наведи для деталей</span>
+              </div>
+              <div class="tool-card__face tool-card__face--back">
+                <h3>Claude</h3>
+                <p>Хорошо держит нить длинного диалога и аккуратно работает с большими текстами.</p>
+                <a class="tool-card__link" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Открыть <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Gemini -->
+          <article class="tool-card" data-category="текст изображения учёба" data-aos="fade-up" data-aos-delay="120" tabindex="0">
+            <div class="tool-card__inner">
+              <div class="tool-card__face tool-card__face--front">
+                <span class="tool-card__logo" style="--tool:#4285f4" aria-hidden="true"><i class="fa-solid fa-gem"></i></span>
+                <h3>Gemini</h3>
+                <p>Мультимодальный ИИ от Google: текст, изображения и поиск в одном месте.</p>
+                <div class="tool-card__tags"><span>бесплатно</span><span>изображения</span></div>
+                <span class="tool-card__hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Наведи для деталей</span>
+              </div>
+              <div class="tool-card__face tool-card__face--back">
+                <h3>Gemini</h3>
+                <p>Умеет работать с файлами и картинками, удобен для исследовательских задач.</p>
+                <a class="tool-card__link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Открыть <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Midjourney -->
+          <article class="tool-card" data-category="изображения" data-aos="fade-up" data-aos-delay="180" tabindex="0">
+            <div class="tool-card__inner">
+              <div class="tool-card__face tool-card__face--front">
+                <span class="tool-card__logo" style="--tool:#8b5cf6" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                <h3>Midjourney</h3>
+                <p>Генерирует яркие иллюстрации для презентаций и курсовых проектов.</p>
+                <div class="tool-card__tags"><span>изображения</span><span>дизайн</span></div>
+                <span class="tool-card__hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Наведи для деталей</span>
+              </div>
+              <div class="tool-card__face tool-card__face--back">
+                <h3>Midjourney</h3>
+                <p>Лучший выбор, когда нужна красивая картинка по текстовому описанию.</p>
+                <a class="tool-card__link" href="https://www.midjourney.com/" target="_blank" rel="noopener noreferrer">Открыть <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Notion AI -->
+          <article class="tool-card" data-category="текст учёба" data-aos="fade-up" data-aos-delay="240" tabindex="0">
+            <div class="tool-card__inner">
+              <div class="tool-card__face tool-card__face--front">
+                <span class="tool-card__logo" style="--tool:#e5e7eb" aria-hidden="true"><i class="fa-brands fa-square-notion"></i></span>
+                <h3>Notion AI</h3>
+                <p>Держит заметки, улучшает их и ищет нужное по всему рабочему пространству.</p>
+                <div class="tool-card__tags"><span>для текстов</span><span>учёба</span></div>
+                <span class="tool-card__hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Наведи для деталей</span>
+              </div>
+              <div class="tool-card__face tool-card__face--back">
+                <h3>Notion AI</h3>
+                <p>Идеален как база знаний: конспекты, планы и поиск по всем заметкам.</p>
+                <a class="tool-card__link" href="https://www.notion.so/product/ai" target="_blank" rel="noopener noreferrer">Открыть <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Perplexity -->
+          <article class="tool-card" data-category="текст учёба" data-aos="fade-up" data-aos-delay="300" tabindex="0">
+            <div class="tool-card__inner">
+              <div class="tool-card__face tool-card__face--front">
+                <span class="tool-card__logo" style="--tool:#20b2aa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+                <h3>Perplexity</h3>
+                <p>Поиск с ответами и ссылками на источники — удобно для рефератов.</p>
+                <div class="tool-card__tags"><span>бесплатно</span><span>учёба</span></div>
+                <span class="tool-card__hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Наведи для деталей</span>
+              </div>
+              <div class="tool-card__face tool-card__face--back">
+                <h3>Perplexity</h3>
+                <p>Каждый ответ со списком источников — удобно проверять факты и ссылаться.</p>
+                <a class="tool-card__link" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Открыть <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- DeepSeek -->
+          <article class="tool-card" data-category="код текст" data-aos="fade-up" data-aos-delay="360" tabindex="0">
+            <div class="tool-card__inner">
+              <div class="tool-card__face tool-card__face--front">
+                <span class="tool-card__logo" style="--tool:#4d6bfe" aria-hidden="true"><i class="fa-solid fa-whale"></i></span>
+                <h3>DeepSeek</h3>
+                <p>Силен в математике и программировании, отлично разбирает код.</p>
+                <div class="tool-card__tags"><span>бесплатно</span><span>для кода</span></div>
+                <span class="tool-card__hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Наведи для деталей</span>
+              </div>
+              <div class="tool-card__face tool-card__face--back">
+                <h3>DeepSeek</h3>
+                <p>Хорош для алгоритмов, задач и объяснения технических тем по шагам.</p>
+                <a class="tool-card__link" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">Открыть <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- YandexGPT -->
+          <article class="tool-card" data-category="текст учёба" data-aos="fade-up" data-aos-delay="420" tabindex="0">
+            <div class="tool-card__inner">
+              <div class="tool-card__face tool-card__face--front">
+                <span class="tool-card__logo" style="--tool:#fc3f1d" aria-hidden="true"><i class="fa-solid fa-y"></i></span>
+                <h3>YandexGPT</h3>
+                <p>Нейросеть на русском: перескажет, придумает текст и поможет с учёбой.</p>
+                <div class="tool-card__tags"><span>бесплатно</span><span>для текстов</span></div>
+                <span class="tool-card__hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Наведи для деталей</span>
+              </div>
+              <div class="tool-card__face tool-card__face--back">
+                <h3>YandexGPT</h3>
+                <p>Доступен в Нейро и сервисах Яндекса — удобен для русскоязычных задач.</p>
+                <a class="tool-card__link" href="https://ya.ru/ai/" target="_blank" rel="noopener noreferrer">Открыть <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="tools__empty" id="toolsEmpty" hidden>Для этой категории пока нет инструментов.</p>
+      </div>
+    </section>
+
+    <!-- ===== TIPS / ПРОМТ-СОВЕТЫ ===== -->
+    <section class="section tips" id="tips">
+      <div class="container">
+        <div class="section__head" data-aos="fade-up">
+          <span class="section__eyebrow"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Промт-советы</span>
+          <h2 class="section__title">Как просить нейросеть, <span class="text-gradient">чтобы получать толк</span></h2>
+          <p class="section__lead">Четыре простых правила превратят случайный ответ в полезный результат.</p>
+        </div>
+
+        <div class="tips__grid">
+          <article class="tip-card" data-aos="fade-up" data-aos-delay="0">
+            <span class="tip-card__number" data-count="1">00</span>
+            <div class="tip-card__icon" aria-hidden="true"><i class="fa-solid fa-crosshairs"></i></div>
+            <h3>Будь конкретным</h3>
+            <p>Вместо «расскажи о теме» напиши «объясни производную на примере движения машины».</p>
+          </article>
+          <article class="tip-card" data-aos="fade-up" data-aos-delay="100">
+            <span class="tip-card__number" data-count="2">00</span>
+            <div class="tip-card__icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Дай контекст</h3>
+            <p>Укажи курс, уровень и цель: «я первокурсник, объясни как для новичка».</p>
+          </article>
+          <article class="tip-card" data-aos="fade-up" data-aos-delay="200">
+            <span class="tip-card__number" data-count="3">00</span>
+            <div class="tip-card__icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></div>
+            <h3>Уточняй по шагам</h3>
+            <p>Проси разбить ответ на этапы и задавать уточняющие вопросы по ходу.</p>
+          </article>
+          <article class="tip-card" data-aos="fade-up" data-aos-delay="300">
+            <span class="tip-card__number" data-count="4">00</span>
+            <div class="tip-card__icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Проверяй факты</h3>
+            <p>ИИ может ошибаться — сверяй даты, цифры и ссылки с надёжными источниками.</p>
+          </article>
+        </div>
+
+        <!-- Прогресс-бар, заполняющийся при появлении в зоне видимости -->
+        <div class="progress-block" id="progressBlock" data-aos="fade-up">
+          <div class="progress-block__top">
+            <span><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Уровень подготовки промта</span>
+            <strong><span id="progressValue">0</span>%</strong>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Уровень подготовки промта" id="progressBar">
+            <span class="progress-bar__fill" id="progressFill"></span>
+          </div>
+          <p class="progress-block__caption">Чем точнее запрос, тем полезнее ответ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEPS / КАК ЭТО РАБОТАЕТ ===== -->
+    <section class="section steps" id="steps">
+      <div class="container">
+        <div class="section__head" data-aos="fade-up">
+          <span class="section__eyebrow"><i class="fa-solid fa-route" aria-hidden="true"></i> Как это работает</span>
+          <h2 class="section__title">Три шага к <span class="text-gradient">готовому результату</span></h2>
+        </div>
+
+        <div class="steps__wrap" id="stepsWrap">
+          <!-- SVG-линия, которая «рисуется» при скролле -->
+          <svg class="steps__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <path id="stepPath" d="M10 10 H990" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="980" stroke-dashoffset="980"/>
+          </svg>
+
+          <div class="steps__grid">
+            <article class="step" data-aos="fade-up" data-aos-delay="100">
+              <span class="step__icon" aria-hidden="true"><i class="fa-solid fa-comment-dots"></i></span>
+              <span class="step__index">Шаг 1</span>
+              <h3>Задай вопрос</h3>
+              <p>Опиши, что нужно сделать, своими словами — как объяснил бы однокурснику.</p>
+            </article>
+            <article class="step" data-aos="fade-up" data-aos-delay="250">
+              <span class="step__icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
+              <span class="step__index">Шаг 2</span>
+              <h3>Уточни запрос</h3>
+              <p>Добавь контекст, формат и ограничения, чтобы получить нужный ответ.</p>
+            </article>
+            <article class="step" data-aos="fade-up" data-aos-delay="400">
+              <span class="step__icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span>
+              <span class="step__index">Шаг 3</span>
+              <h3>Получи результат</h3>
+              <p>Проверь ответ, адаптируй под себя и используй в учёбе.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ / АККОРДЕОН ===== -->
+    <section class="section faq" id="faq">
+      <div class="container faq__container">
+        <div class="section__head" data-aos="fade-up">
+          <span class="section__eyebrow"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> FAQ</span>
+          <h2 class="section__title">Частые <span class="text-gradient">вопросы</span></h2>
+          <p class="section__lead">Собрали то, что чаще всего интересуют студентов.</p>
+        </div>
+
+        <div class="accordion" id="accordion" data-aos="fade-up">
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">
+              <span>Можно ли пользоваться нейросетями бесплатно?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion__panel" id="faq-1" role="region" aria-labelledby="faq-1-btn">
+              <div class="accordion__content">
+                <p>Да. Большинство сервисов из подборки имеют бесплатный тариф — его достаточно для ежедневных учебных задач. Платные версии нужны разве что для больших объёмов или продвинутых функций.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">
+              <span>Не считается ли это списыванием?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn">
+              <div class="accordion__content">
+                <p>Нейросеть — инструмент, а не источник готовых оценок. Используй её как репетитора: проси объяснить, проверить и предложить идеи. Итоговый текст и решения всегда пропускай через своё понимание и правила конкретного преподавателя.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">
+              <span>Как нейросеть не выдать за свою работу?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion__panel" id="faq-3" role="region" aria-labelledby="faq-3-btn">
+              <div class="accordion__content">
+                <p>Перепиши ответ своими словами, добавить примеры из лекций и обязательно укажи источники, если того требует кафедра. Во многих вузах сейчас есть правила по использованию ИИ — сверяйся с ними перед сдачей.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">
+              <span>Какую нейросеть выбрать новичку?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion__panel" id="faq-4" role="region" aria-labelledby="faq-4-btn">
+              <div class="accordion__content">
+                <p>Начни с ChatGPT или Gemini — они универсальны и просты. Для русскоязычных задач попробуй YandexGPT, а если нужны источники и факты — Perplexity. Дальше подбирай инструмент под конкретную задачу.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">
+              <span>Насколько точны ответы нейросетей?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion__panel" id="faq-5" role="region" aria-labelledby="faq-5-btn">
+              <div class="accordion__content">
+                <p>На достаточно хорошем уровне, но модели иногда «галлюцинируют» — выдумывают факты и ссылки. Всегда перепроверяй критическую информацию: числа, даты, цитаты и формулы по учебникам и надёжным сайтам.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn">
+              <span>Как составить хороший промт?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="accordion__panel" id="faq-6" role="region" aria-labelledby="faq-6-btn">
+              <div class="accordion__content">
+                <p>Используй формулу: роль + задача + контекст + формат + ограничения. Например: «Ты репетитор по математике. Объясни производную первокурснику, пошагово, с двумя примерами и коротким итогом». Подробнее — в секции «Промт-советы».</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__about">
+        <a class="logo" href="#hero" aria-label="НейроСтудент — на главную">
+          <span class="logo__icon" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
+          <span class="logo__text">НейроСтудент</span>
+        </a>
+        <p>Нейросети, которые помогают учиться быстрее. Конспекты, задачи, код и идеи — в одном месте.</p>
+        <div class="footer__social">
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
+          <a href="https://vk.com/" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте"><i class="fa-brands fa-vk" aria-hidden="true"></i></a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <nav class="footer__nav" aria-label="Ссылки в футере">
+        <h3>Разделы</h3>
+        <a href="#features">Возможности</a>
+        <a href="#tools">Инструменты</a>
+        <a href="#tips">Советы</a>
+        <a href="#steps">Как это работает</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="footer__cta">
+        <h3>Готов учиться умнее?</h3>
+        <p>Выбери инструмент и начни прямо сейчас.</p>
+        <a class="btn btn--gradient" href="#tools">Выбрать нейросеть <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2025 НейроСтудент. Все права защищены.</p>
+      <p>Сделано для тех, кто учится с интересом <i class="fa-solid fa-heart" aria-hidden="true"></i></p>
+    </div>
+  </footer>
+
+  <!-- ===== AOS SCRIPT ===== -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <!-- ===== СОБСТВЕННЫЙ СКРИПТ ===== -->
+  <script src="script.js"></script>
+</body>
+</html>
